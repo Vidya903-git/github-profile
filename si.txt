@@ -1,0 +1,704 @@
+mkdir github-profile-analyzer
+cd github-profile-analyzer
+
+Get responses tailored to you
+
+Log in to get answers based on saved chats, plus create images and upload files.
+
+
+Log in
+TASK: GitHub Profile Analyzer API
+
+OBJECTIVE: Build a backend service that analyzes a GitHub user profile using the GitHub public API and stores useful insights in a MySQL database.
+
+TECH STACK (Must Use):
+Node.js
+Express.js
+MySQLGithub API (Third-Party API)
+
+REQUIRED FEATURE: (Add any improvements/features you think would make the project better.)
+Fetch public profile data from GitHub using username
+Store Useful Insights (Public repository count, Followers count, etc) !! You are free to store any insights if you think they are useful !!
+Store analysis results in MySQL.
+API to fetch all stored analyzed profile list
+API to fetch data of a single profile.
+
+Submission Requirements
+GitHub repository linkLive deployed API URLREADME file with setup instructionsDatabase schema/exportPostman collection (Optional)
+When you submit this form, it will not automatically collect your details like name and email address unless you provide it yourself.
+Required
+1.Enter your name
+Enter your answer
+2.Rate your skills with Node.Js
+
+Excellent (5/5)
+
+Good (4/5)
+
+Average (3/5)
+
+Other
+3.Share your resume's link
+Enter your answer
+4.Enter contact number
+Enter your answer
+5.Enter Email id
+Enter your answer
+6.Deliverable 1 - Source code repository with complete API implementation.
+Enter your answer
+7.Deliverable 2 - Live API endpoints accessible for testing.
+Enter your answer
+8.Deliverable 3 - Postman collection shared via email or accessible through a shared link  what all to be done
+
+For this assignment, you need to build a complete backend API service that:
+
+Fetches GitHub user data from the GitHub Public API.
+
+Analyzes the profile and generates insights.
+
+Stores the analyzed data in MySQL.
+
+Exposes APIs to retrieve stored analyses.
+
+Deploys the application publicly.
+
+Recommended Project Structure
+github-profile-analyzer/
+│
+├── src/
+│   ├── controllers/
+│   ├── routes/
+│   ├── services/
+│   ├── models/
+│   ├── middleware/
+│   ├── config/
+│   └── app.js
+│
+├── database/
+│   ├── schema.sql
+│   └── seed.sql
+│
+├── postman/
+│   └── collection.json
+│
+├── .env
+├── package.json
+├── README.md
+└── server.js
+Step 1: GitHub API Integration
+Use GitHub API:
+
+GET https://api.github.com/users/{username}
+Example:
+
+GET https://api.github.com/users/torvalds
+Useful fields:
+
+{
+  "login": "torvalds",
+  "name": "Linus Torvalds",
+  "public_repos": 8,
+  "followers": 235000,
+  "following": 0,
+  "created_at": "2011-09-03T15:26:22Z",
+  "location": "Portland, OR",
+  "company": "Linux Foundation"
+}
+You can also fetch repositories:
+
+GET https://api.github.com/users/{username}/repos
+Step 2: Generate Insights
+Required:
+
+Username
+
+Public repositories count
+
+Followers count
+
+Additional insights (recommended):
+
+Following count
+
+Account age (years)
+
+Most used language
+
+Total stars received
+
+Total forks
+
+Average stars per repo
+
+Top repository
+
+Profile score
+
+Example:
+
+{
+  "username": "torvalds",
+  "followers": 235000,
+  "publicRepos": 8,
+  "accountAge": 13,
+  "totalStars": 190000,
+  "topLanguage": "C",
+  "profileScore": 98
+}
+Example Profile Score Formula
+score =
+followers * 0.4 +
+publicRepos * 0.2 +
+totalStars * 0.4;
+Normalize score to 100.
+
+Step 3: MySQL Database Design
+users_analysis table
+CREATE TABLE github_profiles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(255) UNIQUE,
+    name VARCHAR(255),
+    github_id BIGINT,
+    public_repos INT,
+    followers INT,
+    following INT,
+    account_age_years INT,
+    total_stars INT,
+    total_forks INT,
+    top_language VARCHAR(100),
+    profile_score DECIMAL(5,2),
+    avatar_url TEXT,
+    profile_url TEXT,
+    analyzed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+Step 4: Required APIs
+1. Analyze GitHub Profile
+POST /api/profiles/analyze/:username
+Example:
+
+POST /api/profiles/analyze/torvalds
+Response:
+
+{
+  "message": "Profile analyzed successfully",
+  "data": {
+    "username": "torvalds",
+    "followers": 235000,
+    "totalStars": 190000
+  }
+}
+2. Get All Analyzed Profiles
+GET /api/profiles
+Response:
+
+[
+  {
+    "id": 1,
+    "username": "torvalds"
+  },
+  {
+    "id": 2,
+    "username": "gaearon"
+  }
+]
+3. Get Single Profile
+GET /api/profiles/:username
+Response:
+
+{
+  "username": "torvalds",
+  "followers": 235000,
+  "publicRepos": 8
+}
+Step 5: Extra Features (Strongly Recommended)
+These can make your submission stand out:
+
+Pagination
+GET /api/profiles?page=1&limit=10
+Search
+GET /api/profiles?search=tor
+Re-analyze Profile
+PUT /api/profiles/reanalyze/:username
+Refreshes latest GitHub data.
+
+Delete Profile
+DELETE /api/profiles/:username
+API Documentation
+Use Swagger:
+
+npm install swagger-ui-express swagger-jsdoc
+Endpoint:
+
+/api-docs
+Rate Limiting
+npm install express-rate-limit
+Prevent abuse.
+
+Validation
+npm install express-validator
+Validate usernames.
+
+Logging
+npm install morgan
+Suggested Tech Stack
+npm install express
+npm install mysql2
+npm install axios
+npm install dotenv
+npm install cors
+npm install morgan
+npm install express-rate-limit
+npm install express-validator
+npm install swagger-ui-express swagger-jsdoc
+Deployment
+Backend
+Deploy on:
+
+Render
+
+Railway
+
+Fly.io
+
+Database
+Deploy MySQL on:
+
+Railway MySQL
+
+PlanetScale
+
+Example Live URL:
+
+https://github-profile-analyzer.onrender.com
+Deliverables Checklist
+Deliverable 1
+GitHub Repository containing:
+
+Source code
+
+README
+
+.env.example
+
+Database schema
+
+Swagger docs
+
+Error handling
+
+Validation
+
+Deliverable 2
+Live API URL
+
+Examples:
+
+https://github-profile-analyzer.onrender.com/api/profiles
+
+https://github-profile-analyzer.onrender.com/api/profiles/analyze/torvalds
+Deliverable 3
+Postman Collection
+
+Include:
+
+Analyze profile
+
+Get all profiles
+
+Get profile by username
+
+Re-analyze profile
+
+Delete profile
+
+Export:
+
+postman/github-profile-analyzer.postman_collection.json
+What would make this submission look professional?
+MVC architecture.
+
+Swagger documentation.
+
+Pagination + search.
+
+Proper error handling.
+
+Rate limiting.
+
+Profile scoring algorithm.
+
+Deployed API.
+
+Postman collection.
+
+SQL schema file.
+
+Clean README with screenshots and sample responses.
+
+If you're submitting this for a hiring assignment, implementing the 3 mandatory APIs + pagination + re-analysis + Swagger + deployment is usually enough to make it stand out from most submissions.
+
+
+tell me step by step im 0 at knowledge
+
+If you're starting from zero, treat this as a guided project. Follow these steps in order.
+
+Phase 1: Install Required Software
+1. Install Node.js
+Download and install:
+
+Node.js LTS
+
+Verify installation:
+
+node -v
+npm -v
+You should see version numbers.
+
+2. Install MySQL
+Download:
+
+MySQL Community Server
+
+Install with default settings.
+
+Verify:
+
+mysql --version
+3. Install VS Code
+Download:
+
+Visual Studio Code
+
+Install these extensions:
+
+ESLint
+
+Prettier
+
+MySQL
+
+4. Install Postman
+Download:
+
+Postman
+
+This will help test APIs.
+
+Phase 2: Create Project
+Open terminal:
+
+mkdir github-profile-analyzer
+cd github-profile-analyzer
+Initialize Node project:
+
+npm init -y
+This creates:
+
+package.json
+Phase 3: Install Packages
+Run:
+
+npm install express axios mysql2 dotenv cors morgan
+Install development package:
+
+npm install nodemon --save-dev
+Phase 4: Create Folder Structure
+Create:
+
+github-profile-analyzer
+
+src
+ ├── config
+ ├── controllers
+ ├── routes
+ ├── services
+ ├── models
+
+.env
+server.js
+Phase 5: Create Express Server
+Create:
+
+server.js
+Paste:
+
+const express = require("express");
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("GitHub Analyzer API Running");
+});
+
+app.listen(5000, () => {
+  console.log("Server running on port 5000");
+});
+Run:
+
+node server.js
+Visit:
+
+http://localhost:5000
+You should see:
+
+GitHub Analyzer API Running
+Phase 6: Setup Auto Restart
+Open package.json
+
+Replace scripts:
+
+{
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  }
+}
+Run:
+
+npm run dev
+Phase 7: Create MySQL Database
+Open MySQL.
+
+Create database:
+
+CREATE DATABASE github_analyzer;
+Use database:
+
+USE github_analyzer;
+Create table:
+
+CREATE TABLE github_profiles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(255) UNIQUE,
+    name VARCHAR(255),
+    public_repos INT,
+    followers INT,
+    following INT,
+    total_stars INT,
+    top_language VARCHAR(100),
+    analyzed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+Phase 8: Connect Node.js To MySQL
+Create:
+
+src/config/db.js
+Paste:
+
+const mysql = require("mysql2");
+
+const connection = mysql.createConnection({
+  host: "localhost",
+  user: "root",
+  password: "YOUR_PASSWORD",
+  database: "github_analyzer",
+});
+
+connection.connect((err) => {
+  if (err) {
+    console.log(err);
+  } else {
+    console.log("MySQL Connected");
+  }
+});
+
+module.exports = connection;
+Phase 9: Create .env File
+Create:
+
+.env
+Example:
+
+PORT=5000
+
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=yourpassword
+DB_NAME=github_analyzer
+Phase 10: Test GitHub API
+Create:
+
+src/services/githubService.js
+Paste:
+
+const axios = require("axios");
+
+async function getGithubProfile(username) {
+  const response = await axios.get(
+    `https://api.github.com/users/${username}`
+  );
+
+  return response.data;
+}
+
+module.exports = getGithubProfile;
+Phase 11: Create Controller
+Create:
+
+src/controllers/profileController.js
+Paste:
+
+const getGithubProfile = require("../services/githubService");
+
+const analyzeProfile = async (req, res) => {
+  try {
+    const username = req.params.username;
+
+    const profile = await getGithubProfile(username);
+
+    res.json(profile);
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+module.exports = {
+  analyzeProfile,
+};
+Phase 12: Create Routes
+Create:
+
+src/routes/profileRoutes.js
+Paste:
+
+const express = require("express");
+
+const router = express.Router();
+
+const {
+  analyzeProfile,
+} = require("../controllers/profileController");
+
+router.get("/analyze/:username", analyzeProfile);
+
+module.exports = router;
+Phase 13: Register Routes
+Edit server.js
+
+const express = require("express");
+
+const profileRoutes = require("./src/routes/profileRoutes");
+
+const app = express();
+
+app.use(express.json());
+
+app.use("/api/profiles", profileRoutes);
+
+app.listen(5000);
+Phase 14: Test API
+Run:
+
+npm run dev
+Open:
+
+http://localhost:5000/api/profiles/analyze/torvalds
+You should receive GitHub profile data.
+
+Phase 15: Fetch Repositories Too
+GitHub provides repositories:
+
+GET https://api.github.com/users/torvalds/repos
+Add another function:
+
+async function getRepos(username) {
+  const response = await axios.get(
+    `https://api.github.com/users/${username}/repos`
+  );
+
+  return response.data;
+}
+Phase 16: Calculate Insights
+For every repository:
+
+let totalStars = 0;
+
+repos.forEach((repo) => {
+  totalStars += repo.stargazers_count;
+});
+Calculate:
+
+Total Stars
+
+Top Language
+
+Public Repos
+
+Followers
+
+Following
+
+Create object:
+
+const analysis = {
+  username,
+  followers,
+  publicRepos,
+  totalStars,
+  topLanguage,
+};
+Phase 17: Save To MySQL
+Insert query:
+
+db.query(
+  `
+INSERT INTO github_profiles
+(username,name,public_repos,followers,following,total_stars,top_language)
+VALUES (?,?,?,?,?,?,?)
+`,
+  [
+    username,
+    name,
+    publicRepos,
+    followers,
+    following,
+    totalStars,
+    topLanguage,
+  ]
+);
+
+POST /api/profiles/analyze/:username
+Get All Profiles
+GET /api/profiles
+SQL:
+
+SELECT * FROM github_profiles;
+Get One Profile
+GET /api/profiles/:username
+SQL:
+
+SELECT * FROM github_profiles
+WHERE username = ?;
+Phase 19: Test Everything Using Postman
+Test:
+
+Analyze profile
+
+Get all profiles
+
+Get profile by username
+
+Phase 20: Push To GitHub
+Create repository on:
+
+GitHub
+
+Commands:
+
+git init
+
+git add .
+
+git commit -m "Initial commit"
+
+git branch -M main
+
+git remote add origin YOUR_REPO_URL
+
+git push -u origin main
+Phase 21: Deploy
+Easiest option:
+
